@@ -1,0 +1,99 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+/* 1. Colour scheme */
+:root {
+  --navy: #0f172a;
+  --page: #f8fafc;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #475569;
+  --accent: #4f46e5;
+  --cyan: #06b6d4;
+  --border: #e2e8f0;
+  --gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+  --line: linear-gradient(90deg, #4f46e5, #06b6d4);
+}
+
+/* 2. Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: "Plus Jakarta Sans", sans-serif; background: var(--page); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; transition: 0.25s; }
+.container { width: 90%; max-width: 1050px; margin: 0 auto; }
+section { padding: 3.5rem 0; }
+p { color: var(--muted); margin-bottom: 1rem; }
+
+h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: var(--navy); letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.15; margin-bottom: 0.75rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1.75rem; }
+h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 0.5rem; border-radius: 4px; background: var(--line); }
+
+/* 3. Header, navigation, buttons (hover effects) */
+header { position: sticky; top: 0; z-index: 100; padding: 1rem 0; color: #fff; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(10px); }
+.nav-wrapper { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+nav ul { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
+nav a { color: hsl(214, 47%, 3%); font-weight: 500; padding: 0.35rem 0.5rem; border-radius: 6px; }
+nav a:hover { color: hsl(256, 64%, 15%); background: rgba(255, 255, 255, 0.12); }
+
+.btn, button {
+  display: inline-block; padding: 0.75rem 1.5rem; font-family: inherit; font-size: 0.95rem; font-weight: 600;
+  color: #fff; background: var(--gradient); border: 2px solid transparent; border-radius: 999px; cursor: pointer;
+  transition: 0.25s;
+}
+.btn:hover, button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(79, 70, 229, 0.3); }
+.btn-outline { color: var(--accent); background: transparent; border-color: var(--accent); }
+.btn-outline:hover { color: #fff; background: var(--accent); }
+
+/* 4. Hero */
+.hero {
+  padding: 6rem 0 5rem;
+  background: radial-gradient(circle at 85% 15%, rgba(79, 70, 229, 0.16), transparent 45%),
+              radial-gradient(circle at 10% 90%, rgba(6, 182, 212, 0.14), transparent 40%), var(--page);
+}
+.hero p:not(.eyebrow) { max-width: 560px; font-size: 1.1rem; margin-bottom: 1.75rem; }
+.hero .btn + .btn { margin-left: 0.5rem; }
+.eyebrow { color: var(--accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.gradient-text { background: var(--line); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* 5. About and skills */
+.about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center; }
+.logo-box { display: flex; justify-content: center; }
+.logo-box img { width: 170px; height: 170px; object-fit: cover; border-radius: 50%; border: 4px solid var(--page); box-shadow: 0 0 0 4px var(--accent), 0 16px 32px rgba(79, 70, 229, 0.25); }
+
+.skills-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.skills-list li { padding: 0.5rem 1.1rem; font-size: 0.9rem; font-weight: 600; background: var(--card); border: 1px solid var(--border); border-radius: 999px; transition: 0.2s; }
+.skills-list li:hover { color: #fff; background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+/* 6. Projects: 3 cards side by side (CSS Grid) */
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.project-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
+  padding: 1.75rem 1.5rem 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); transition: 0.25s;
+}
+.project-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--line); }
+.project-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(79, 70, 229, 0.18); }
+.project-card a { color: var(--accent); font-weight: 600; }
+.project-card a:hover { text-decoration: underline; }
+.tag { display: inline-block; margin: 0 0.3rem 0.3rem 0; padding: 0.15rem 0.65rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); background: #eef2ff; border-radius: 999px; }
+
+/* 7. Contact form and footer */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: start; }
+form { display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+input, textarea { width: 100%; padding: 0.75rem 0.9rem; font-family: inherit; font-size: 0.95rem; color: var(--text); background: var(--page); border: 1px solid var(--border); border-radius: 8px; transition: 0.2s; }
+input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18); background: var(--card); }
+textarea { min-height: 120px; resize: vertical; }
+footer { padding: 1.5rem 0; text-align: center; font-size: 0.9rem; color: #cbd5e1; background: var(--navy); }
+
+/* 8. Mobile: cards one below the other */
+@media (max-width: 768px) {
+  section { padding: 2.5rem 0; }
+  .hero { padding: 3.5rem 0 3rem; }
+  .hero .btn { display: block; text-align: center; margin: 0 0 0.75rem; }
+  .nav-wrapper { flex-direction: column; align-items: flex-start; }
+  nav ul { gap: 0.5rem 1rem; }
+  .about-grid, .contact-grid, .projects-grid { grid-template-columns: 1fr; }
+  .logo-box { order: -1; }
+}
